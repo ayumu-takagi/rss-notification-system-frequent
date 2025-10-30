@@ -23,6 +23,6 @@
   },
   "homepage": "https://github.com/ayumu-takagi/rss-notification-system-frequent#readme",
   "devDependencies": {
-    "@google/clasp": "^3.0.6-alpha"
+    "@google/clasp": "^3.1.0"
   }
 }
