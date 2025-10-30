@@ -1,13 +1,13 @@
-# RSS記事通知システム
+# RSS記事通知システム（10分間隔版）
 
-GoogleスプレッドシートにRSSフィードのURLリストを管理し、毎日定時に新着記事をチェックしてGoogle Chatに通知するシステム。
+GoogleスプレッドシートにRSSフィードのURLリストを管理し、10分おきに新着記事をチェックしてGoogle Chatに通知するシステム。
 
 ## 機能概要
 
 - GoogleスプレッドシートからRSSフィードURLリストを取得
 - 各RSSフィードから新着記事を取得（URLベースで重複を検出）
 - 新着記事をGoogle Chatの指定チャンネルに通知
-- 毎日6時に自動実行
+- 10分おきに自動実行
 
 
 ## 開発・デプロイ手順
@@ -16,7 +16,7 @@ GoogleスプレッドシートにRSSフィードのURLリストを管理し、�
 
 ```bash
 # プロジェクトディレクトリに移動
-cd rss-notification-system
+cd rss-notification-system-frequent
 
 # claspをプロジェクトローカルにインストール
 npm install @google/clasp --save-dev

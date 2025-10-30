@@ -68,14 +68,13 @@ function setupTrigger() {
     }
   }
   
-  // 毎日6時に実行するトリガーを設定
+  // 10分おきに実行するトリガーを設定
   ScriptApp.newTrigger('main')
     .timeBased()
-    .atHour(6)
-    .everyDays(1)
+    .everyMinutes(10)
     .create();
-    
-  console.log('Trigger set for 6AM daily');
+
+  console.log('Trigger set for every 10 minutes');
 }
 
 /**
