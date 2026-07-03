@@ -201,22 +201,30 @@ function getElementText(element, name, namespace) {
 function checkNewArticles(articles, row) {
   // 既知の記事URLリストを取得
   const knownUrls = getKnownArticleUrls(row);
-  
+  const knownUrlSet = new Set(knownUrls);
+
   // 新着記事を抽出（URLが既知のリストにないもの）
   const newArticles = articles.filter(article => {
-    return article.link && !knownUrls.includes(article.link);
+    return article.link && !knownUrlSet.has(article.link);
   });
-  
-  // 新着がある場合は既知のURLリストを更新
+
+  // 既知のURLリストを更新（上書きではなく今回分と過去分の和集合）
   if (articles.length > 0) {
-    // 今回取得した全記事のURLリストを作成（最大100件程度に制限）
-    const allUrls = articles
+    const currentUrls = articles
       .filter(article => article.link)
-      .map(article => article.link)
-      .slice(0, 100);
-    saveKnownArticleUrls(row, allUrls);
+      .map(article => article.link);
+
+    const mergedUrls = [];
+    const seen = new Set();
+    for (const url of currentUrls.concat(knownUrls)) {
+      if (!seen.has(url)) {
+        seen.add(url);
+        mergedUrls.push(url);
+      }
+    }
+    saveKnownArticleUrls(row, mergedUrls.slice(0, 100));
   }
-  
+
   // 初回実行時（既知URLが空）は最新5件のみ返す
   if (knownUrls.length === 0 && newArticles.length > 5) {
     return newArticles.slice(0, 5);
